@@ -158,7 +158,7 @@
     <p class="muted" id="from"></p>
     <div class="cta">
       <p data-text="cta">Ogni nome ha la sua melodia. Fai il tuo carillon con Lullabox.</p>
-      <a class="brass-button" href="https://apps.apple.com/app/lullabox/id6824311897" data-text="store">Scarica Lullabox</a>
+      <a class="brass-button" href="https://apps.apple.com/app/lullabox/id6824311897?ppid=14e1173b-d9a4-4dad-a239-ae8ca58af661&amp;pt=128669646&amp;ct=regalo&amp;mt=8" data-text="store">Scarica Lullabox</a>
     </div>
   </section>
 
@@ -175,13 +175,15 @@
 const T = {
   it: { received: "Ti hanno regalato un carillon", open: "Apri la busta", forName: "Per {0}",
         wind: "Gira la chiavetta", lift: "Tocca la scatola per aprirla", playing: "", again: "Gira ancora la chiavetta",
-        from: "da {0}", cta: "Ogni nome ha la sua melodia. Fai il tuo carillon con Lullabox.", store: "Scarica Lullabox",
+        from: "da {0}", cta: "Ogni nome ha la sua melodia. Fai il tuo carillon con Lullabox.",
+        ctaReply: "Ogni nome ha la sua melodia. Rispondi con un carillon per {0}.", store: "Scarica Lullabox",
         brokenTitle: "Questo carillon non si apre", broken: "Il link sembra incompleto. Chiedi a chi te l'ha mandato di rimandarlo.",
         couple: "Per voi due", born: "Nascita: {0}", lullaby: "Ninna nanna", workshop: "Fatto nel laboratorio",
         key: "Chiavetta di carica", envelope: "Busta chiusa con il nome" },
   en: { received: "Someone sent you a music box", open: "Open the envelope", forName: "For {0}",
         wind: "Wind the key", lift: "Tap the box to open it", playing: "", again: "Wind the key again",
-        from: "from {0}", cta: "Every name has its own tune. Make your own music box with Lullabox.", store: "Get Lullabox",
+        from: "from {0}", cta: "Every name has its own tune. Make your own music box with Lullabox.",
+        ctaReply: "Every name has its own tune. Send {0} a music box back.", store: "Get Lullabox",
         brokenTitle: "This music box won’t open", broken: "The link looks incomplete. Ask the person who sent it to send it again.",
         couple: "For the two of you", born: "Born {0}", lullaby: "Lullaby", workshop: "Made in the workshop",
         key: "Winding key", envelope: "Sealed envelope with the name" },
@@ -303,6 +305,8 @@ if (gift) {
   document.getElementById("subtitle").textContent = subtitle(gift);
   document.getElementById("message").textContent = gift.message;
   document.getElementById("from").textContent = gift.sender ? t("from", gift.sender) : "";
+  // Signed: the invitation is to send one back.
+  if (gift.sender) document.querySelector('[data-text="cta"]').textContent = t("ctaReply", gift.sender);
   const key = document.getElementById("key"), lid = document.getElementById("lid"), hint = document.getElementById("hint");
   key.setAttribute("aria-label", t("key"));
 
